@@ -1,5 +1,6 @@
+//src/components/Hero.tsx
 import ResultPreview from "./ResultPreview";
-
+import RevealOnView from "./RevealOnView";
 export default function Hero() {
   return (
     <section
@@ -38,7 +39,9 @@ export default function Hero() {
             12월 8일 ~ 31일 · 치킨 기프티콘 20명 추첨
           </p>
         </div>
-        <ResultPreview />
+        <RevealOnView>
+          <ResultPreview />
+        </RevealOnView>
       </div>
     </section>
   );

@@ -52,3 +52,40 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* 결과 카드 모션: 시선 막대가 채워진 뒤 "건너뜀" 줄을 한 번 강조
+   움직임 줄이기를 설정하지 않은 사용자에게만 적용 */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="waiting"] .gaze-bar {
+    transform: scaleX(0);
+  }
+  [data-reveal="shown"] .gaze-bar {
+    animation: gaze-fill 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  [data-reveal="shown"] .skip-row {
+    animation: skip-flash 900ms ease-out 800ms both;
+  }
+}
+
+@keyframes gaze-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 오답 색을 아주 옅게 테두리처럼 퍼뜨렸다가 사라짐 */
+@keyframes skip-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgb(178 61 112 / 0);
+  }
+  40% {
+    box-shadow: 0 0 0 4px rgb(178 61 112 / 0.28);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(178 61 112 / 0);
+  }
+}
