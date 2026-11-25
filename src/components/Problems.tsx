@@ -15,7 +15,7 @@ export default function Problems() {
       <div className="mx-auto max-w-5xl">
         <h2
           id="problems-title"
-          className="text-center text-2xl font-bold tracking-tight text-ink md:text-4xl"
+          className="text-center text-2xl font-bold tracking-tight text-balance text-ink md:text-4xl"
         >
           비문학, 어떻게 공부할지 막막하죠?
         </h2>

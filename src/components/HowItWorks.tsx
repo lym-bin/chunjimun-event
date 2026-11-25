@@ -24,7 +24,7 @@ export default function HowItWorks() {
       <div className="mx-auto max-w-5xl">
         <h2
           id="how-title"
-          className="text-center text-2xl font-bold tracking-tight text-ink md:text-4xl"
+          className="text-center text-2xl font-bold tracking-tight text-balance text-ink md:text-4xl"
         >
           이렇게 읽으면 보이기 시작해요.
         </h2>
