@@ -1,6 +1,7 @@
+//src/components/ResultPreview.tsx
+
 // 천지문 결과 화면의 핵심 장면("근거 문단을 건너뜀")을 HTML로 다시 그린 예시 카드
 // 이미지가 아니라 실제 텍스트 → 화면 읽기 프로그램이 읽을 수 있음
-
 type Paragraph = {
   label: string;
   time?: string; // 머문 시간 (예시 값)
@@ -47,10 +48,10 @@ export default function ResultPreview() {
       </p>
 
       <ul className="mt-4 space-y-2.5">
-        {PARAGRAPHS.map((p) => (
+        {PARAGRAPHS.map((p, i) => (
           <li
             key={p.label}
-            className={`rounded-xl px-3.5 py-3 ${p.skipped ? "bg-wrong-soft" : "bg-card"}`}
+            className={`rounded-xl px-3.5 py-3 ${p.skipped ? "skip-row bg-wrong-soft" : "bg-card"}`}
           >
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="font-semibold text-ink">{p.label}</span>
@@ -78,8 +79,13 @@ export default function ResultPreview() {
                 className="mt-2 h-1.5 rounded-full bg-primary-soft"
               >
                 <div
-                  className="h-full rounded-full bg-primary"
-                  style={{ width: `${p.ratio * 100}%` }}
+                  className="gaze-bar h-full origin-left rounded-full bg-primary"
+                  style={
+                    {
+                      width: `${p.ratio * 100}%`,
+                      "--delay": `${i * 120}ms`,
+                    } as React.CSSProperties
+                  }
                 />
               </div>
             )}
