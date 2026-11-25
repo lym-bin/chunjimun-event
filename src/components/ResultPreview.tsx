@@ -39,7 +39,7 @@ function EyeOffIcon() {
 
 export default function ResultPreview() {
   return (
-    <figure className="mx-auto w-full max-w-md rounded-card bg-surface p-5 shadow-[0_12px_40px_rgb(107_85_192/0.14)] md:p-7 lg:mx-0">
+    <figure className="mx-auto w-full max-w-md rounded-card bg-surface p-5 shadow-[0_12px_40px_rgb(107_85_192/0.14)] md:p-7 md:mx-0">
       <figcaption className="text-xs font-semibold text-ink-sub">
         학습 결과 예시
       </figcaption>
