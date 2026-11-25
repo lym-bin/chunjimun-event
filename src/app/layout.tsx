@@ -1,3 +1,4 @@
+//src/app/layout.tsx
 import type { Metadata } from "next";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"; // 필요한 글자 조각만 받는 Pretendard
 import "./globals.css";
