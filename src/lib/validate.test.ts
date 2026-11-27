@@ -177,3 +177,28 @@ describe("validateApplication: 생년월일과 보호자", () => {
     expect(data.guardian).toBeNull();
   });
 });
+describe("validateApplication: 나이 범위 (만 10~20세)", () => {
+  it("만 9세(10살 생일 하루 전)면 birthDate 에러", () => {
+    const errors = expectErrors(
+      validateApplication({ ...valid, birthDate: "2016-12-11", guardian }, NOW),
+    );
+    expect(errors.birthDate).toBe("생년월일을 다시 확인해 주세요.");
+  });
+
+  it("만 10세(생일 당일)면 통과", () => {
+    expectData(
+      validateApplication({ ...valid, birthDate: "2016-12-10", guardian }, NOW),
+    );
+  });
+
+  it("만 20세(21살 생일 하루 전)면 통과", () => {
+    expectData(validateApplication({ ...valid, birthDate: "2005-12-11" }, NOW));
+  });
+
+  it("만 21세(생일 당일)면 birthDate 에러", () => {
+    const errors = expectErrors(
+      validateApplication({ ...valid, birthDate: "2005-12-10" }, NOW),
+    );
+    expect(errors.birthDate).toBe("생년월일을 다시 확인해 주세요.");
+  });
+});

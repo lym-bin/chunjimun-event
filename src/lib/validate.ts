@@ -2,6 +2,9 @@
 // 입력 검증 함수
 
 import { getAge, isUnder14 } from "./age";
+// 이벤트 참여 나이: 만 10~20세 (중1~고3 학생 + 빠른 생일, 재수 여유)
+const MIN_AGE = 10;
+const MAX_AGE = 20;
 
 // 학년은 이 6개 중 하나만 허용 (앱 가입 기준과 같음)
 export const GRADES = ["중1", "중2", "중3", "고1", "고2", "고3"] as const;
@@ -97,6 +100,11 @@ export function validateApplication(
     errors.birthDate = "생년월일을 YYYY-MM-DD 형식으로 입력해 주세요.";
   } else if (getAge(input.birthDate, now) < 0) {
     errors.birthDate = "생년월일이 오늘보다 늦을 수 없어요.";
+  } else if (
+    getAge(input.birthDate, now) < MIN_AGE ||
+    getAge(input.birthDate, now) > MAX_AGE
+  ) {
+    errors.birthDate = "생년월일을 다시 확인해 주세요.";
   } else {
     under14 = isUnder14(input.birthDate, now);
   }
