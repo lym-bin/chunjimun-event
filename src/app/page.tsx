@@ -1,5 +1,6 @@
 //src/app/page.tsx
 import EventSection from "@/components/EventSection";
+import Faq from "@/components/Faq";
 import Habit from "@/components/Habit";
 import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
@@ -13,6 +14,7 @@ export default function Home() {
       <HowItWorks />
       <Habit />
       <EventSection />
+      <Faq />
     </main>
   );
 }
