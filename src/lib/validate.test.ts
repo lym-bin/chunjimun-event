@@ -176,7 +176,16 @@ describe("validateApplication: 생년월일과 보호자", () => {
     expect(data.isUnder14).toBe(false);
     expect(data.guardian).toBeNull();
   });
+
+  // 생년월일이 비어있으면, 생년월일을 입력해 주세요.
+  it("생년월일이 비어 있으면 '생년월일을 입력해 주세요.' 에러가 있다", () => {
+    const errors = expectErrors(
+      validateApplication({ ...valid, birthDate: "" }, NOW),
+    );
+    expect(errors.birthDate).toBe("생년월일을 입력해 주세요.");
+  });
 });
+
 describe("validateApplication: 나이 범위 (만 10~20세)", () => {
   it("만 9세(10살 생일 하루 전)면 birthDate 에러", () => {
     const errors = expectErrors(

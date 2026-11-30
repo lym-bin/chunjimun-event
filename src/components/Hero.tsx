@@ -10,7 +10,7 @@ export default function Hero() {
     >
       {/* 데스크톱 2열: 왼쪽 글, 오른쪽 결과 카드 */}
       <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2">
-        <div>
+        <div className="md:text-center lg:text-left">
           <p className="text-sm font-semibold text-primary md:text-base">
             분명히 다 읽었는데, 왜 틀렸을까?
           </p>

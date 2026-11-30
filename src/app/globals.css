@@ -112,3 +112,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
   opacity: 1;
 }
+
+/* 아이폰 Safari: 날짜 칸이 자체 최소 너비를 가져 w-full이어도 칸 밖으로 넘침
+   -webkit-touch-callout은 iOS Safari만 지원 → 다른 브라우저에는 적용 안 됨 */
+@supports (-webkit-touch-callout: none) {
+  input[type="date"] {
+    min-width: 0;
+    min-height: 3.125rem; /* 다른 입력칸과 같은 50px (빈 날짜 칸이 납작해지는 것 방지) */
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="date"]::-webkit-date-and-time-value {
+    text-align: left; /* appearance: none이면 날짜가 가운데로 가서 다른 칸과 맞춤 */
+  }
+}
