@@ -41,6 +41,7 @@ body {
   background: var(--color-surface);
   color: var(--color-ink);
   word-break: keep-all; /* 한글을 단어(띄어쓰기) 단위로만 줄바꿈*/
+  text-wrap: pretty; /* 마지막 줄에 단어 하나만 남지 않게 (제목은 text-balance가 덮어씀) */
 }
 
 html {
@@ -64,7 +65,19 @@ html {
     animation: gaze-fill 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--delay, 0ms);
   }
+  /* 강조 테두리를 ::after에 미리 그려 두고 opacity만 움직임
+     → box-shadow를 직접 애니메이션하면 매 프레임 다시 그림, opacity는 GPU 합성으로 처리 */
   [data-reveal="shown"] .skip-row {
+    position: relative;
+  }
+  [data-reveal="shown"] .skip-row::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 4px rgb(178 61 112 / 0.28);
+    opacity: 0;
+    pointer-events: none;
     animation: skip-flash 900ms ease-out 800ms both;
   }
 }
@@ -78,16 +91,16 @@ html {
   }
 }
 
-/* 오답 색을 아주 옅게 테두리처럼 퍼뜨렸다가 사라짐 */
+/* 오답 색 테두리가 한 번 나타났다가 사라짐 */
 @keyframes skip-flash {
   0% {
-    box-shadow: 0 0 0 0 rgb(178 61 112 / 0);
+    opacity: 0;
   }
   40% {
-    box-shadow: 0 0 0 4px rgb(178 61 112 / 0.28);
+    opacity: 1;
   }
   100% {
-    box-shadow: 0 0 0 0 rgb(178 61 112 / 0);
+    opacity: 0;
   }
 }
 
