@@ -105,7 +105,18 @@ export default function ApplyForm() {
       setStatus("error");
     }
   }
-
+  if (status === "success") {
+    return (
+      <div
+        role="status"
+        className="rounded-card bg-surface p-6 text-center shadow-[0_12px_40px_rgb(107_85_192/0.14)] md:p-8"
+      >
+        <p className="text-lg font-bold text-primary">
+          신청 완료! 내일부터 7일, 화이팅!
+        </p>
+      </div>
+    );
+  }
   return (
     <form
       noValidate // 브라우저 기본 말풍선 대신 디자인의 에러 메시지를 쓰려고
@@ -119,7 +130,6 @@ export default function ApplyForm() {
           <label htmlFor="name" className={labelClass}>
             이름
           </label>
-
           <input
             id="name"
             name="name"
@@ -341,11 +351,18 @@ export default function ApplyForm() {
         </div>
       </div>
 
+      {status === "error" && message && (
+        <p role="alert" className="mt-6 text-sm font-semibold text-wrong">
+          {message}
+        </p>
+      )}
+
       <button
         type="submit"
-        className="mt-8 w-full rounded-full bg-primary px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+        disabled={status === "submitting"}
+        className="disabled:cursor-not-allowed disabled:opacity-60 mt-8 w-full rounded-full bg-primary px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
       >
-        7일 챌린지 신청하기
+        {status === "submitting" ? "신청하는 중…" : "7일 챌린지 신청하기"}
       </button>
     </form>
   );
