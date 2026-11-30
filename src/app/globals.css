@@ -41,6 +41,7 @@ body {
   background: var(--color-surface);
   color: var(--color-ink);
   word-break: keep-all; /* 한글을 단어(띄어쓰기) 단위로만 줄바꿈*/
+  text-wrap: pretty; /* 마지막 줄에 단어 하나만 남지 않게 (제목은 text-balance가 덮어씀) */
 }
 
 html {

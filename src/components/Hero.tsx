@@ -6,7 +6,7 @@ export default function Hero() {
     <section
       aria-labelledby="hero-title"
       // 앱과 같은 연보라 → 살구 그라데이션
-      className="bg-linear-to-b from-primary-soft to-peach px-5 pt-16 pb-20 md:px-8 md:pt-24 md:pb-28"
+      className="bg-linear-to-b from-primary-soft to-peach px-5 pt-10 pb-20 md:px-8 md:pt-16 md:pb-28"
     >
       {/* 데스크톱 2열: 왼쪽 글, 오른쪽 결과 카드 */}
       <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2">
