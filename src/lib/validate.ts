@@ -96,7 +96,9 @@ export function validateApplication(
 
   // 생년월일: 실제 날짜이고, 미래가 아니어야 함
   let under14 = false;
-  if (!isRealDate(input.birthDate)) {
+  if (!input.birthDate) {
+    errors.birthDate = "생년월일을 입력해 주세요.";
+  } else if (!isRealDate(input.birthDate)) {
     errors.birthDate = "생년월일을 YYYY-MM-DD 형식으로 입력해 주세요.";
   } else if (getAge(input.birthDate, now) < 0) {
     errors.birthDate = "생년월일이 오늘보다 늦을 수 없어요.";
