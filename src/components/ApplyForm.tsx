@@ -24,6 +24,14 @@ const FIELD_ORDER = [
   "privacyAgreed",
 ] as const;
 
+// 신청 후 다음 행동: 챌린지는 앱에서 진행되므로 공식 스토어로 안내 (12/3 개발자 VisualCamp 확인)
+const APP_STORE_URL =
+  "https://apps.apple.com/kr/app/%EC%B2%9C%EC%A7%80%EB%AC%B8/id6813396026";
+const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=camp.visual.cheonjimun";
+const STORE_LINK_CLASS =
+  "inline-flex items-center justify-center rounded-full border border-primary bg-surface px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
+
 /** 입력칸 아래 오류 문구. 오류가 없으면 아무것도 그리지 않음 */
 function FieldError({ id, text }: { id: string; text?: string }) {
   if (!text) return null;
@@ -105,6 +113,7 @@ export default function ApplyForm() {
       setStatus("error");
     }
   }
+
   if (status === "success") {
     return (
       <div
@@ -114,6 +123,18 @@ export default function ApplyForm() {
         <p className="text-lg font-bold text-primary">
           신청 완료! 내일부터 7일, 화이팅!
         </p>
+        <p className="mt-2 text-sm text-ink-sub">
+          챌린지는 천지문 앱에서 진행돼요. 앱을 설치하고 내일부터 오늘의 지문을
+          읽어 주세요.
+        </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <a href={APP_STORE_URL} className={STORE_LINK_CLASS}>
+            App Store에서 받기
+          </a>
+          <a href={GOOGLE_PLAY_URL} className={STORE_LINK_CLASS}>
+            Google Play에서 받기
+          </a>
+        </div>
       </div>
     );
   }
